@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:electric_car/gen/assets.gen.dart';
 import 'package:electric_car/navigation/custom_navigation_bar.dart';
 import 'package:electric_car/navigation/navigation_item.dart';
+import 'package:electric_car/widgets/battery_card.dart';
 import 'package:electric_car/widgets/charging_station_card.dart';
-import 'package:electric_car/widgets/distance_card.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -128,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       width: 44,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.white.withOpacity(0.08),
+                        color: Colors.white.withValues(alpha: 0.08),
                         border: Border.all(color: Colors.white12),
                       ),
                       child: const Icon(
@@ -151,140 +151,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            SizedBox(height: 0),
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    height: 210,
-                    width: 160,
-                    padding: EdgeInsets.symmetric(vertical: 15, horizontal: 8),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Battery",
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  "Last charge 2w ago",
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w400,
-                                    color: const Color.fromARGB(
-                                      255,
-                                      115,
-                                      115,
-                                      115,
-                                    ).withValues(alpha: 0.7),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Spacer(),
-                            Icon(
-                              Icons.arrow_forward_ios,
-                              color: Colors.black,
-                              size: 18,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Assets.icons.batteryIcon.svg(width: 60, height: 60),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "242 km",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  SizedBox(height: 10),
-                                  Container(
-                                    width: 65,
-                                    height: 0.5,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                  SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "14%",
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      SizedBox(width: 5),
-                                      Text(
-                                        "120 kW",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w400,
-                                          color: Colors.grey,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 7),
-                        Text(
-                          "Saving Mode Battery",
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Column(
-                    children: [
-                      DistanceCard(
-                        icon: Assets.icons.routeIcon.svg(height: 28),
-                        lable: "1.345 km",
-                        subtitle: "Total Distance",
-                      ),
-                      SizedBox(height: 15),
-                      DistanceCard(
-                        icon: Assets.icons.claude.svg(height: 28),
-                        lable: "24° C",
-                        subtitle: "Patchy Cloude",
-                      ),
-                    ],
-                  ),
-                ],
+            BatteryCard(
+              label: "Battery",
+              subtitle: "Last charge 2w ago",
+              forwardArrow: Icons.arrow_forward_ios,
+              distance: "242 km",
+              line: Container(
+                width: 65,
+                height: 0.5,
+                decoration: BoxDecoration(color: Colors.grey),
               ),
+              batteryLevel: "14%",
+              batteryKw: "120 kW",
+              image: Assets.icons.batteryIcon.svg(width: 60, height: 60),
+              batteryMode: "Saving Mode Battery",
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -332,31 +212,6 @@ class _HomeScreenState extends State<HomeScreen> {
             _currentIndex = index;
           });
         },
-      ),
-    );
-  }
-}
-
-class GetDirectionButton extends StatelessWidget {
-  final String label;
-  const GetDirectionButton({super.key, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: () {},
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-        minimumSize: Size.zero,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       ),
     );
   }

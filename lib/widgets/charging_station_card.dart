@@ -51,7 +51,7 @@ class ChargingStationCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(cornerRadius),
-        border: Border.all(color: Colors.white,width: 6),
+        border: Border.all(color: Colors.white, width: 6),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
