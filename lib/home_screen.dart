@@ -5,6 +5,7 @@ import 'package:electric_car/navigation/custom_navigation_bar.dart';
 import 'package:electric_car/navigation/navigation_item.dart';
 import 'package:electric_car/widgets/battery_card.dart';
 import 'package:electric_car/widgets/charging_station_card.dart';
+import 'package:electric_car/widgets/distance_card.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -151,20 +152,39 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            BatteryCard(
-              label: "Battery",
-              subtitle: "Last charge 2w ago",
-              forwardArrow: Icons.arrow_forward_ios,
-              distance: "242 km",
-              line: Container(
-                width: 65,
-                height: 0.5,
-                decoration: BoxDecoration(color: Colors.grey),
-              ),
-              batteryLevel: "14%",
-              batteryKw: "120 kW",
-              image: Assets.icons.batteryIcon.svg(width: 60, height: 60),
-              batteryMode: "Saving Mode Battery",
+            Row(
+              children: [
+                BatteryCard(
+                  label: "Battery",
+                  subtitle: "Last charge 2w ago",
+                  forwardArrow: Icons.arrow_forward_ios,
+                  distance: "242 km",
+                  line: Container(
+                    width: 65,
+                    height: 0.5,
+                    decoration: BoxDecoration(color: Colors.grey),
+                  ),
+                  batteryLevel: "14%",
+                  batteryKw: "120 kW",
+                  image: Assets.icons.batteryIcon.svg(width: 60, height: 60),
+                  batteryMode: "Saving Mode Battery",
+                ),
+                Column(
+                  children: [
+                    DistanceCard(
+                      icon: Assets.icons.routeIcon.svg(height: 28),
+                      lable: "1.345 km",
+                      subtitle: "Total Distance",
+                    ),
+                    SizedBox(height: 15),
+                    DistanceCard(
+                      icon: Assets.icons.claude.svg(height: 28),
+                      lable: "24° C",
+                      subtitle: "Patchy Cloude",
+                    ),
+                  ],
+                ),
+              ],
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -212,6 +232,31 @@ class _HomeScreenState extends State<HomeScreen> {
             _currentIndex = index;
           });
         },
+      ),
+    );
+  }
+}
+
+class GetDirectionButton extends StatelessWidget {
+  final String label;
+  const GetDirectionButton({super.key, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () {},
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       ),
     );
   }
