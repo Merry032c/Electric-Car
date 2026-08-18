@@ -1,0 +1,33 @@
+<svg width="160" height="160" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd">
+  <!-- connector path between the two pins, with a waypoint dot -->
+  <path
+    d="M14,50 C24,58 28,58 34,50 C40,42 44,42 50,34"
+    fill="none"
+    stroke="#17181A"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+  <circle cx="34" cy="50" r="3.4" fill="#17181A"/>
+
+  <!-- left pin (bigger) with hollow center -->
+  <path
+    fill="#17181A"
+    d="M14,50
+       C-0.3,32 1,20 1,20
+       A13,13 0 1,1 27,20
+       C27,20 28.3,32 14,50
+       Z
+       M19,20 A5,5 0 1,0 9,20 A5,5 0 1,0 19,20 Z"
+  />
+
+  <!-- right pin (smaller) with hollow center -->
+  <path
+    fill="#17181A"
+    d="M50,34
+       C39,22 40,14 40,14
+       A10,10 0 1,1 60,14
+       C60,14 61,22 50,34
+       Z
+       M54,14 A4,4 0 1,0 46,14 A4,4 0 1,0 54,14 Z"
+  />
+</svg>

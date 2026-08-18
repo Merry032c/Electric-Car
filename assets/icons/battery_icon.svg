@@ -1,0 +1,33 @@
+<svg width="160" height="260" viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="batteryFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6BAEFF"/>
+      <stop offset="100%" stop-color="#2E6FE0"/>
+    </linearGradient>
+    <clipPath id="batteryClip">
+      <rect x="10" y="14" width="140" height="230" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <!-- cap -->
+  <rect x="62" y="0" width="36" height="16" rx="7" fill="#CBD1DB"/>
+
+  <!-- empty body -->
+  <rect x="10" y="14" width="140" height="230" rx="26" fill="#E7E9EE"/>
+
+  <!-- liquid fill with a gentle wave surface -->
+  <g clip-path="url(#batteryClip)">
+    <path
+      d="M10,150 C42,136 58,164 90,150 C122,136 138,164 150,150 L150,244 L10,244 Z"
+      fill="url(#batteryFill)"
+    />
+    <path
+      d="M10,150 C42,136 58,164 90,150 C122,136 138,164 150,150"
+      fill="none"
+      stroke="#BFE0FF"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity="0.85"
+    />
+  </g>
+</svg>
