@@ -63,8 +63,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/car.png
   AssetGenImage get car => const AssetGenImage('assets/images/car.png');
 
+  /// File path: assets/images/map.png
+  AssetGenImage get map => const AssetGenImage('assets/images/map.png');
+
+  /// File path: assets/images/maps.png
+  AssetGenImage get maps => const AssetGenImage('assets/images/maps.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [car];
+  List<AssetGenImage> get values => [car, map, maps];
 }
 
 abstract final class Assets {

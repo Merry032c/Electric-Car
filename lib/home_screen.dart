@@ -1,6 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:electric_car/gen/assets.gen.dart';
 import 'package:electric_car/navigation/custom_navigation_bar.dart';
 import 'package:electric_car/navigation/navigation_item.dart';
+import 'package:electric_car/widgets/charging_station_card.dart';
+import 'package:electric_car/widgets/distance_card.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -234,6 +238,40 @@ Widget build(BuildContext context) {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: ChargingStationCard(
+              title: 'Find closest\ncharging stations',
+              directionsButton: GetDirectionButton(label: "Get Directions",),
+              routeButton: Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF5FA0F9), Color(0xFF2F6FED)],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.blue.withValues(alpha: 0.35),
+                      blurRadius: 12,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Transform.rotate(
+                  angle: math.pi / 4,
+                  child: const Icon(
+                    Icons.navigation,
+                    color: Colors.white,
+                    size: 22,
+                  ),
+                ),
+              ),
+            ),
+          ),
           // Rest of your dashboard cards will go here in the Column...
         ],
       ),
@@ -251,42 +289,35 @@ Widget build(BuildContext context) {
 }
 }
 
-class DistanceCard extends StatelessWidget {
-  final Widget icon;
-  final String lable;
-  final String subtitle;
-  const DistanceCard({
+class GetDirectionButton extends StatelessWidget {
+  final String label;
+  const GetDirectionButton({
     super.key,
-    required this.icon,
-    required this.lable,
-    required this.subtitle,
+    required this.label,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-     height: 100,
-     width: 160,
-     padding: EdgeInsets.symmetric(horizontal: 15,vertical: 5),
-     decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(20)
-     ),
-     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            icon,
-            Icon(Icons.arrow_forward_ios,color: Colors.black,size: 18,),
-          ],
+    return ElevatedButton(
+      onPressed: () {},
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 22,
+          vertical: 12,
         ),
-        SizedBox(height: 10,),
-        Text(lable,style: TextStyle(fontSize: 17,fontWeight: FontWeight.w700),),
-        Text(subtitle,style: TextStyle(fontSize: 12,fontWeight: FontWeight.w500,color: Colors.black.withValues(alpha: 0.5)),),
-      ],
-     ),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30),
+        ),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }
